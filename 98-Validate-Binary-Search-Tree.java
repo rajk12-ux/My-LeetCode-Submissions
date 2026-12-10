@@ -1,24 +1,27 @@
 /**
  * Definition for a binary tree node.
- * struct TreeNode {
+ * public class TreeNode {
  *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
  */
 class Solution {
-public:
-    bool isSubBST(TreeNode* node,long long l,long long r){
-        if(!node)return true;
-        if(node->val <r && node->val >l){
-            return isSubBST(node->left,l,node->val) && isSubBST(node->right,node->val,r);
+    public boolean isSubBST(TreeNode node,long l,long r){
+        if(node==null)return true;
+        if(node.val <r && node.val >l){
+            return isSubBST(node.left,l,node.val) && isSubBST(node.right,node.val,r);
         }
         return false;
     }
-    bool isValidBST(TreeNode* root) {
-        return isSubBST(root,-1ll+INT_MIN,1ll+INT_MAX);
+    public boolean isValidBST(TreeNode root) {
+        return isSubBST(root, -1l + Integer.MIN_VALUE, 1l + Integer.MAX_VALUE);
     }
-};
+}
