@@ -1,8 +1,7 @@
 class Solution {
-public:
-    bool repeatedSubstringPattern(string s) {
-        string doubled = s + s;
-        doubled = doubled.substr(1, doubled.size() - 2);
-        return doubled.find(s) != string::npos;
+    public boolean repeatedSubstringPattern(String s) {
+        String doubled = s + s;
+        doubled=doubled.substring(1,doubled.length()-1);
+        return doubled.contains(s);
     }
-};
+}
